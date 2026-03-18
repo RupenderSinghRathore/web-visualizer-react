@@ -1,0 +1,160 @@
+.app {
+  padding: 40px 24px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.appHeader {
+  display: grid;
+  gap: 8px;
+}
+
+.appTitle {
+  margin: 0;
+}
+
+.appSubtitle {
+  margin: 0;
+  color: var(--text);
+}
+
+.appMain {
+  display: grid;
+  gap: 18px;
+  width: min(900px, 100%);
+  margin: 0 auto;
+}
+
+.searchForm {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 10px;
+}
+
+.fieldLabel {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-h);
+  text-align: left;
+}
+
+.fieldRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.textInput {
+  width: 100%;
+  box-sizing: border-box;
+  font: 16px/1.2 var(--sans);
+  padding: 12px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+}
+
+.textInput:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.primaryButton {
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: var(--accent);
+  color: white;
+  font: 16px/1 var(--sans);
+  padding: 12px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.primaryButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.primaryButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.hintRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.hint {
+  font-size: 14px;
+  text-align: left;
+}
+
+.results {
+  display: grid;
+  gap: 10px;
+}
+
+.resultsHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.resultsTitle {
+  margin: 0;
+  font-size: 18px;
+}
+
+.panel {
+  margin: 0;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+  color: var(--text-h);
+  padding: 14px;
+  text-align: left;
+  overflow: auto;
+  max-height: 52svh;
+  line-height: 1.35;
+  font-family: var(--mono);
+  font-size: 13px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.panelEmpty .panelLoading {
+  opacity: 0.75;
+}
+
+.panelError {
+  border-color: rgba(220, 38, 38, 0.4);
+  background: color-mix(in srgb, rgba(220, 38, 38, 0.12) 40%, var(--code-bg));
+}
+
+.panelSuccess {
+  border-color: rgba(34, 197, 94, 0.35);
+}
+
+@media (max-width: 720px) {
+  .app {
+    padding: 28px 16px 40px;
+  }
+
+  .fieldRow {
+    grid-template-columns: 1fr;
+  }
+
+  .primaryButton {
+    width: 100%;
+  }
+}
