@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import "./App.css";
+import GraphView from "./GraphView"
 
 const GRAPH_ENDPOINT = "http://localhost:8080/graph";
 
@@ -107,13 +108,10 @@ export default function App() {
           <div className="resultsHeader">
             <h2 className="resultsTitle">Response</h2>
           </div>
-
           {error ? (
-            <pre className="panel panelError" role="alert">
-              {error}
-            </pre>
+            <pre className="panel panelError" role="alert">{error}</pre>
           ) : data !== null ? (
-            <pre className="panel panelSuccess">{safeJsonStringify(data)}</pre>
+            <GraphView data={data} />
           ) : isLoading ? (
             <pre className="panel panelLoading">Crawling...</pre>
           ) : (
